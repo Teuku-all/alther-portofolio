@@ -874,6 +874,8 @@ html.lang-vt::view-transition-new(root) { animation: vtIn .45s var(--ease-smooth
 .moment-visual { height:210px; overflow:hidden; background:var(--surface); }
 .moment-visual img { width:100%; height:100%; display:block; object-fit:cover; transition:transform .5s var(--ease-smooth); }
 .moment-card:hover .moment-visual img { transform:scale(1.04); }
+.moment-visual.certificate-visual { background:#f5efd9; padding:8px; }
+.moment-visual.certificate-visual img { object-fit:contain; }
 .moment-copy { padding:16px 18px 19px; }
 .moment-type { color:var(--moment-accent); font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; }
 .moment-copy h3 { margin:8px 0 6px; font:700 1rem Syne,sans-serif; }
@@ -1230,7 +1232,7 @@ footer {
 
 @media (max-width: 900px) {
   .mob-overlay { align-items:stretch; justify-content:center; gap:4px; padding:max(92px,calc(env(safe-area-inset-top,0px) + 76px)) max(28px,env(safe-area-inset-right,0px)) max(36px,env(safe-area-inset-bottom,0px)) max(28px,env(safe-area-inset-left,0px)); background:radial-gradient(ellipse at 0% 0%,rgba(82,214,178,.12),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(180,154,255,.10),transparent 42%),var(--bg); counter-reset:mob-item; }
-  .mob-overlay::before { content:"NAVIGATION"; width:min(460px,100%); margin:0 auto 18px; color:var(--muted); font:600 .65rem/1 Inter,sans-serif; letter-spacing:.22em; }
+  .mob-menu-label { display:block; width:min(460px,100%); margin:0 auto 18px; color:var(--muted); font:600 .65rem/1 Inter,sans-serif; letter-spacing:.22em; }
   .mob-overlay a { position:relative; display:flex; align-items:center; gap:18px; width:min(460px,100%); min-height:68px; margin:0 auto; padding:12px 4px; text-align:left; color:var(--text); font-size:clamp(1.8rem,7vw,2.6rem); border:0; border-bottom:1px solid var(--border); border-radius:0; background:transparent; transform:translateY(12px); opacity:.78; }
   .mob-overlay a::before { content:"0" counter(mob-item); counter-increment:mob-item; color:#52d6b2; font:600 .67rem/1 Inter,sans-serif; letter-spacing:.1em; }
   .mob-overlay a:hover, .mob-overlay a:focus-visible { opacity:1; color:var(--text); background:transparent; border-color:var(--border-h); transform:translateX(5px); }
@@ -1241,8 +1243,9 @@ footer {
 <body>
 
 <!-- MOBILE MENU -->
-<div class="mob-overlay" id="mobMenu" role="dialog" aria-modal="true" aria-label="Navigasi" aria-hidden="true" inert>
-  <button class="mob-close" id="mobClose" aria-label="Tutup menu"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+<div class="mob-overlay" id="mobMenu" role="dialog" aria-modal="true" aria-label="Navigasi" data-i18n-aria-label="menu_dialog" aria-hidden="true" inert>
+  <button class="mob-close" id="mobClose" aria-label="Tutup menu" data-i18n-aria-label="menu_close"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+  <span class="mob-menu-label" data-i18n="menu_label">NAVIGASI</span>
   <a href="#work"    data-i18n="mob_work" onclick="closeMob()">Karya</a>
   <a href="#skills"  data-i18n="mob_skills" onclick="closeMob()">Kemampuan</a>
   <a href="#about"   data-i18n="mob_about" onclick="closeMob()">Tentang</a>
@@ -1267,7 +1270,7 @@ footer {
       <button type="button" data-lang="en" aria-label="English">EN</button>
     </div>
     <button class="theme-btn" id="themeBtn" title="Ganti tema" aria-label="Ganti tema"></button>
-    <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="mobMenu"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu" data-i18n-aria-label="menu_open" aria-expanded="false" aria-controls="mobMenu"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <a href="#contact" class="hire-btn" data-i18n="hire">Rekrut Saya</a>
   </div>
 </nav>
@@ -1438,13 +1441,13 @@ footer {
 <!-- â•â•â• CONTACT â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <section id="moments">
   <div class="moments-head rv">
-    <div><p class="eyebrow">MOMEN &amp; PENGALAMAN</p><h2 class="sec-title">Di Balik<br>Setiap Karya</h2></div>
-    <p class="moments-note">Cerita singkat dari proses belajar dan bertumbuh—mulai dari pengalaman profesional, pencapaian, hingga kegiatan yang memberi makna.</p>
+    <div><p class="eyebrow" data-i18n="moments_eyebrow">Momen &amp; Pengalaman</p><h2 class="sec-title" data-i18n="moments_title">Di Balik<br>Setiap Karya</h2></div>
+    <p class="moments-note" data-i18n="moments_intro">Cerita singkat dari proses belajar dan bertumbuh—mulai dari pengalaman profesional, pencapaian, hingga kegiatan yang memberi makna.</p>
   </div>
   <div class="moments-grid">
-    <article class="moment-card rv" style="--moment-accent:#52d6b2"><div class="moment-visual"><img src="assets/moment-internship.svg" alt="Ilustrasi contoh suasana kerja magang"></div><div class="moment-copy"><span class="moment-type">Pengalaman · Contoh</span><h3>Belajar di Dunia Profesional</h3><p>Contoh sementara untuk cerita magang—nantinya bisa diganti dengan foto, nama tempat, periode, dan pengalamanmu.</p></div></article>
-    <article class="moment-card rv d1" style="--moment-accent:#b49aff"><div class="moment-visual"><img src="assets/moment-achievement.svg" alt="Ilustrasi contoh medali pencapaian"></div><div class="moment-copy"><span class="moment-type">Pencapaian · Contoh</span><h3>Sebuah Langkah Maju</h3><p>Ruang untuk menampilkan prestasi, kompetisi, sertifikasi, atau pencapaian yang paling kamu banggakan.</p></div></article>
-    <article class="moment-card rv d2" style="--moment-accent:#ffbd69"><div class="moment-visual"><img src="assets/moment-campus.svg" alt="Ilustrasi contoh kegiatan di lingkungan kampus"></div><div class="moment-copy"><span class="moment-type">Kegiatan · Contoh</span><h3>Bertumbuh Bersama</h3><p>Dokumentasikan kegiatan kampus, organisasi, kolaborasi, atau momen berkesan di luar kelas.</p></div></article>
+    <article class="moment-card rv" style="--moment-accent:#52d6b2"><div class="moment-visual"><img src="assets/moment-internship.svg" alt="Illustration of an internship workplace" data-i18n-alt="moment_internship_alt"></div><div class="moment-copy"><span class="moment-type" data-i18n="moment_internship_type">Pengalaman · Magang</span><h3 data-i18n="moment_internship_title">Magang di PIM</h3><p data-i18n="moment_internship_desc">Pengalaman magang di PIM menjadi kesempatan untuk mengenal lingkungan kerja profesional, menerapkan pengetahuan, dan mengembangkan keterampilan.</p></div></article>
+    <article class="moment-card rv d1" style="--moment-accent:#b49aff"><div class="moment-visual certificate-visual"><img src="assets/certificate-math-game.png" alt="Certificate awarded to Teuku Al Jumanatul Ali" data-i18n-alt="moment_cert_alt"></div><div class="moment-copy"><span class="moment-type" data-i18n="moment_cert_type">Sertifikat · 28 Oktober 2026</span><h3>2nd International Digital Mathematics Game Competition</h3><p data-i18n="moment_cert_desc">Sertifikat partisipasi dalam kompetisi yang diselenggarakan Pendidikan Matematika USK bersama HIMMAT, Fakultas Keguruan dan Ilmu Pendidikan, Universitas Syiah Kuala.</p></div></article>
+    <article class="moment-card rv d2" style="--moment-accent:#ffbd69"><div class="moment-visual"><img src="assets/detik-dedikasi-pulau-nasi.jpeg" alt="Educational outreach activity with children in Pulau Nasi" data-i18n-alt="moment_service_alt"></div><div class="moment-copy"><span class="moment-type" data-i18n="moment_service_type">Pengabdian · Informatika</span><h3 data-i18n="moment_service_title">Detik Dedikasi Informatika</h3><p data-i18n="moment_service_desc">Berbagi pengetahuan dan belajar bersama masyarakat melalui kegiatan pengabdian di Pulau Nasi, Pasi Janeng. Momen ini menjadi kesempatan untuk mengenal lingkungan setempat sekaligus menghadirkan pengalaman belajar yang bermakna.</p></div></article>
   </div>
 </section>
 
@@ -1957,7 +1960,7 @@ themeBtn.addEventListener('click', () => {
 const I18N = {
   id: {
     nav_work:`KARYA`, nav_skills:`KEMAMPUAN`, nav_about:`TENTANG`, nav_contact:`KONTAK`, hire:`Rekrut Saya`,
-    mob_work:`Karya`, mob_skills:`Kemampuan`, mob_about:`Tentang`, mob_contact:`Kontak`, scroll:`Gulir ke Bawah`,
+    mob_work:`Karya`, mob_skills:`Kemampuan`, mob_about:`Tentang`, mob_contact:`Kontak`, menu_label:`NAVIGASI`, menu_dialog:`Navigasi`, menu_close:`Tutup menu`, menu_open:`Buka menu`, scroll:`Gulir ke Bawah`,
     work_eyebrow:`Karya Pilihan`, work_title:`Galeri Karya`,
     work_sub:`Kumpulan sistem, aplikasi digital, dan karya teknis yang saya bangun.`,
     view_more:`Lihat Proyek Lainnya`, view_project:`Lihat Proyek`,
@@ -1976,11 +1979,16 @@ const I18N = {
     t1:`Kreatif`, t2:`Analitis`, t3:`Cepat Belajar`, t4:`Teliti`, t5:`Pemecah Masalah`, t6:`Suka Kolaborasi`, t7:`Terorganisir`,
     ct_eyebrow:`Hubungi Saya`, ct_title:`Punya proyek<br>di pikiran?`,
     ct_sub:`Terbuka untuk kolaborasi, freelance, dan diskusi ide.<br><svg class="ui-icon cta-response-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Respons dalam 24 jam — mari wujudkan sesuatu yang luar biasa.`,
+    moments_eyebrow:`Momen & Pengalaman`, moments_title:`Di Balik<br>Setiap Karya`, moments_intro:`Cerita singkat dari proses belajar dan bertumbuh—mulai dari pengalaman profesional, pencapaian, hingga kegiatan yang memberi makna.`,
+    moment_internship_alt:`Ilustrasi suasana kerja magang`, moment_cert_alt:`Sertifikat partisipasi Teuku Al Jumanatul Ali`, moment_service_alt:`Kegiatan edukasi bersama anak-anak di Pulau Nasi`,
+    moment_internship_type:`Pengalaman · Magang`, moment_internship_title:`Magang di PIM`, moment_internship_desc:`Menjalani magang di PIM memberi saya kesempatan untuk mengenal dinamika dunia kerja, menerapkan ilmu yang telah dipelajari, serta terus mengasah keterampilan dan sikap profesional.`,
+    moment_cert_type:`Sertifikat · 28 Oktober 2026`, moment_cert_desc:`Sertifikat partisipasi dalam kompetisi yang diselenggarakan Pendidikan Matematika USK bersama HIMMAT, Fakultas Keguruan dan Ilmu Pendidikan, Universitas Syiah Kuala.`,
+    moment_service_type:`Pengabdian · Informatika`, moment_service_title:`Detik Dedikasi Informatika`, moment_service_desc:`Berbagi pengetahuan dan belajar bersama masyarakat melalui kegiatan pengabdian di Pulau Nasi, Pasi Janeng. Momen ini menjadi kesempatan untuk mengenal lingkungan setempat sekaligus menghadirkan pengalaman belajar yang bermakna.`,
     ct_email:`Kirim Email`, foot:`&copy; 2026 Teuku Al Jumanatul Ali &mdash; Dibuat dengan sepenuh hati`
   },
   en: {
     nav_work:`WORK`, nav_skills:`WHAT I CAN DO`, nav_about:`ABOUT`, nav_contact:`CONTACT`, hire:`Hire Me`,
-    mob_work:`Work`, mob_skills:`What I Can Do`, mob_about:`About`, mob_contact:`Contact`, scroll:`Scroll Down`,
+    mob_work:`Work`, mob_skills:`What I Can Do`, mob_about:`About`, mob_contact:`Contact`, menu_label:`NAVIGATION`, menu_dialog:`Navigation`, menu_close:`Close menu`, menu_open:`Open menu`, scroll:`Scroll Down`,
     work_eyebrow:`Selected Work`, work_title:`Work Gallery`,
     work_sub:`A collection of systems, digital applications, and technical work I've built.`,
     view_more:`View More Projects`, view_project:`View Project`,
@@ -1999,6 +2007,11 @@ const I18N = {
     t1:`Creative`, t2:`Analytical`, t3:`Fast Learner`, t4:`Detail-Oriented`, t5:`Problem Solver`, t6:`Collaborative`, t7:`Organized`,
     ct_eyebrow:`Get In Touch`, ct_title:`Got a project<br>in mind?`,
     ct_sub:`Open to collaboration, freelance work, and idea discussions.<br><svg class="ui-icon cta-response-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>I reply within 24 hours — let's build something great.`,
+    moments_eyebrow:`MOMENTS & EXPERIENCE`, moments_title:`The Stories<br>Behind the Work`, moments_intro:`Snapshots of learning and growth—from professional experience and achievements to meaningful community activities.`,
+    moment_internship_alt:`Illustration of an internship workplace`, moment_cert_alt:`Certificate awarded to Teuku Al Jumanatul Ali`, moment_service_alt:`Educational outreach activity with children in Pulau Nasi`,
+    moment_internship_type:`Experience · Internship`, moment_internship_title:`Internship at PIM`, moment_internship_desc:`My internship at PIM gave me the opportunity to experience a professional work environment, apply what I have learned, and continue strengthening my skills and professional approach.`,
+    moment_cert_type:`Certificate · October 28, 2026`, moment_cert_desc:`Certificate of participation in the competition organized by Mathematics Education at USK with HIMMAT, Faculty of Teacher Training and Education, Syiah Kuala University.`,
+    moment_service_type:`Community Service · Informatics`, moment_service_title:`Detik Dedikasi Informatika`, moment_service_desc:`Sharing knowledge and learning alongside the community through a service program in Pulau Nasi, Pasi Janeng. It was an opportunity to connect with the local community and create a meaningful learning experience.`,
     ct_email:`Send Email`, foot:`&copy; 2026 Teuku Al Jumanatul Ali &mdash; Made with care`
   }
 };
@@ -2024,6 +2037,14 @@ function applyLang(l) {
         textNode.replaceWith(span);
       }
     }
+  });
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+    const value = I18N[l][el.dataset.i18nAriaLabel];
+    if (value !== undefined) el.setAttribute('aria-label', value);
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+    const value = I18N[l][el.dataset.i18nAlt];
+    if (value !== undefined) el.alt = value;
   });
   updateInfo(true);
   try { localStorage.setItem('lang', l); } catch (e) {}
